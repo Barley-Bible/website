@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import { single, downloads, formatDate, REPO, APK_CERT, ROOT_FINGERPRINT } from '../lib';
+
+const dl = await single('download', 'download');
+const d = downloads(dl.version, dl.build);
+---
+<Base title="Download" description={`Download Barley ${dl.version} for Android, Linux and Windows.`}>
+  <div class="wrap" style="padding-block: 2.5rem 1rem">
+    <h1>Download Barley {dl.version}</h1>
+    <p class="meta">Released {formatDate(dl.published)} · <a href={d.release}>Release notes</a></p>
+    {dl.note && <p class="notice">{dl.note}</p>}
+
+    <div class="downloads">
+      <section class="card">
+        <h2>Android</h2>
+        <p><a class="button" href={d.android.url}>Download the APK</a></p>
+        <p class="small">For 64-bit ARM phones and tablets. It needs no Google services.
+          Your phone will ask you to allow installing apps from your browser or file manager.</p>
+        <p class="small"><a href={d.android.sha256}>SHA-256</a></p>
+      </section>
+      <section class="card">
+        <h2>Linux</h2>
+        <p><a class="button" href={d.deb.url}>Debian and Ubuntu (.deb)</a></p>
+        <p class="small">For Ubuntu, Debian, Pop!_OS, Mint and others (Ubuntu 24.04 or newer). Open it with your software installer,
+          or run <code>sudo apt install ./{d.deb.name}</code>. Barley's updates go through the same installer.</p>
+        <p><a href={d.tarball.url}>Any distribution (.tar.gz)</a></p>
+        <p class="small">Unpack it and run <code>./install.sh</code> to install it for your own user.
+          For 64-bit x86 computers.</p>
+        <p class="small"><a href={d.deb.sha256}>SHA-256 (.deb)</a> · <a href={d.tarball.sha256}>SHA-256 (.tar.gz)</a></p>
+      </section>
+      <section class="card">
+        <h2>Windows</h2>
+        <p><a class="button" href={d.windows.url}>Download the setup program</a></p>
+        <p class="small">For 64-bit Windows. It installs Barley for you alone, with no administrator rights.
+          The setup program isn't signed with a paid code-signing certificate, so Windows warns the first time
+          ("Windows protected your PC"): choose More info, then Run anyway.</p>
+        <p class="small"><a href={d.windows.sha256}>SHA-256</a></p>
+      </section>
+    </div>
+
+    {dl.beta_version && (
+      <p class="notice">Want to try what's coming? <a href={`${REPO}/releases/tag/v${dl.beta_version}`}>Barley {dl.beta_version} beta</a> is available.
+        Betas are signed like releases, but may have rough edges.</p>
+    )}
+
+    <h2>After installing</h2>
+    <p>Barley starts with an empty library. Open <strong>Library</strong> from the ☰ menu and press <strong>Refresh</strong> to see the project library:
+      Bibles in Hebrew, Greek and English, lexicons, commentaries, dictionaries and classic books.
+      Barley doesn't go online until you ask it to.</p>
+    <p>Barley can update itself: Settings › Updates checks when you ask, or once a day if you turn that on,
+      and nothing is installed until you say so. Updates are signed with the project's release key, and Barley refuses any that isn't.</p>
+
+    <h2>Checking a download</h2>
+    <p>Each download has a SHA-256 file beside it: <code>sha256sum -c {d.tarball.name}.sha256</code> on Linux.</p>
+    <ul>
+      <li>Android app signing certificate, SHA-256:<br /><code style="word-break: break-all">{APK_CERT}</code></li>
+      <li>Project root key fingerprint: <code>{ROOT_FINGERPRINT}</code></li>
+    </ul>
+    <p>Older versions and the source code are on <a href={`${REPO}/releases`}>GitHub</a>.</p>
+  </div>
+</Base>

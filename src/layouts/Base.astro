@@ -1,0 +1,69 @@
+---
+import '../styles/site.css';
+import { REPO, SHEAF } from '../lib';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = 'Barley is a free, open-source Bible study app that works fully offline: original languages, word study, commentaries, notes and reading plans.' } = Astro.props;
+const fullTitle = title ? `${title} · Barley` : 'Barley: Bible Study';
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [
+  { href: '/download/', label: 'Download' },
+  { href: '/news/', label: 'News' },
+  { href: '/about/', label: 'About' },
+];
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Barley news" href="/news/rss.xml" />
+    <link rel="preload" href="/fonts/Gentium-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta name="theme-color" content="#4b6b3a" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href="/">
+          <img src="/favicon.svg" alt="" width="36" height="36" />
+          <span>Barley</span>
+        </a>
+        <nav aria-label="Main">
+          {nav.map((n) => (
+            <a href={n.href} aria-current={path === n.href.replace(/\/$/, '') ? 'page' : undefined}>{n.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap cols">
+        <div>
+          <p><strong>Barley</strong> is free and open-source software (MIT or Apache-2.0).</p>
+          <p>Its resources use <a href={SHEAF}>Sheaf</a>, an open file format.</p>
+        </div>
+        <ul>
+          <li><a href={REPO}>Source code</a></li>
+          <li><a href={`${REPO}/releases`}>All releases</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/news/rss.xml">News feed (RSS)</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

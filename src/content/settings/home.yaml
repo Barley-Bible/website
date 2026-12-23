@@ -1,0 +1,22 @@
+headline: Bible study, offline and open
+intro: >-
+  Barley is a free Bible study app for Android, Linux and Windows. Read Hebrew,
+  Greek and English side by side, tap any word to study it, and keep your notes
+  on your own devices. It works fully offline.
+features:
+  - title: Bibles side by side
+    text: Read several Bibles together, verse by verse or in paragraphs, with interlinear cards for Hebrew and Greek.
+  - title: Tap a word to study it
+    text: Aligned words light up in the other texts, and the study panel shows the Strong's number, grammar in plain words, lemma, gloss, occurrences and lexicon entries.
+  - title: Commentaries, dictionaries and books
+    text: Classic commentaries, Bible dictionaries and books beside the text, with their Bible references linked to the verses.
+  - title: Search
+    text: Search by words in any script, or by Strong's number, across Bibles, commentaries and dictionaries.
+  - title: Notes, labels and reading plans
+    text: Notes with light formatting, notebooks, highlights, bookmarks and reading plans, synced directly between your own devices, encrypted end to end.
+  - title: Listen
+    text: Have a chapter read aloud, with the screen off and in the car, using the text-to-speech voices on your device.
+  - title: A study assistant, if you want one
+    text: An optional assistant answers from your own library and cites it, with a model on your computer or on a server you choose. Check its answers against the sources.
+  - title: Private by design
+    text: No account, no ads and no tracking. Barley goes online only when you ask it to.

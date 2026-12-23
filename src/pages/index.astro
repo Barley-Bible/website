@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { single, newsPosts, formatDate, SHEAF } from '../lib';
+import hebrew from '../assets/hebrew-word-study.png';
+import greek from '../assets/greek-word-study.png';
+import phone from '../assets/phone.png';
+
+const home = await single('home', 'home');
+const dl = await single('download', 'download');
+const latest = (await newsPosts()).slice(0, 3);
+---
+<Base>
+  <section class="wrap hero">
+    <div>
+      <h1>{home.headline}</h1>
+      <p class="lead">{home.intro}</p>
+      <div class="actions">
+        <a class="button" href="/download/">Download Barley {dl.version}</a>
+        <a class="button secondary" href="/about/">About Barley</a>
+      </div>
+      <p class="meta">Android, Linux and Windows. Free, with no account, ads or tracking.</p>
+    </div>
+    <Image class="shot" src={hebrew} alt="Genesis 1 in Hebrew beside the Berean Standard Bible, with the study panel open on the word for God" widths={[600, 1200]} sizes="(max-width: 52rem) 100vw, 34rem" loading="eager" />
+  </section>
+
+  <section class="wrap">
+    <h2>What it does</h2>
+    <ul class="features">
+      {home.features.map((f) => (
+        <li><h3>{f.title}</h3><p>{f.text}</p></li>
+      ))}
+    </ul>
+
+    <div class="gallery">
+      <Image src={greek} alt="John 3:16 in Greek and English, with the study panel showing the lexicon entry for κόσμος" widths={[600, 1200]} sizes="(max-width: 40rem) 100vw, 44rem" />
+      <Image src={phone} alt="Barley on a phone: John 1 in English and Greek side by side" widths={[400, 800]} sizes="(max-width: 40rem) 100vw, 22rem" />
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Resources you can trust</h2>
+    <p>Bibles, lexicons, commentaries, dictionaries and books come as signed <a href={SHEAF}>Sheaf</a> packs.
+      Barley checks every pack before installing it, whether it came from the project library, a mirror or a USB stick.
+      Every resource records its licence and where it came from.</p>
+  </section>
+
+  {latest.length > 0 && (
+    <section class="wrap">
+      <h2>News</h2>
+      <ul class="posts">
+        {latest.map((p) => (
+          <li><a href={`/news/${p.id}/`}>{p.data.title}</a> <span class="meta">· {formatDate(p.data.date)}</span>
+            {p.data.summary && <p>{p.data.summary}</p>}</li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Base>
